@@ -20,7 +20,7 @@ yerrs = data2[c2].to_numpy()
 # plt.show()
 
 def polynomial(x, p0, p1, p2, p3, p4, p5):
-    """models funct up to 5th degree"""
+    """models funct up to 5th degree (and then?!)"""
     return(p0 + p1*x + p2*x**2 + p3*x**3 + p4*x**4 + p5*x**5)
 
 linfit = Dfit(polynomial, xs, ys, yerrs, varies = [True, True])
