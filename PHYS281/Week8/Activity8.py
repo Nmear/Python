@@ -109,11 +109,10 @@ def simps(f, ay, be, nn):
     return (h/3)*sum(weights*f(xs))
 funky_simps = simps(funky, a, b, N)
 
-
-print(r'$\int_{a}^{b} $')
 #print(f'The exact result is: {intfxdx:.6f}, unrounded: {intfxdx}')
 #print(f'Computed by Scipy Quad: {res}')
 #print(f'Computed by Trapezoid rule: {funky_trap:.6f}, unrounded: {funky_trap}')
+print(f'Computed by ')
 #if intfxdx == funky_trap:
 #    print(f'It took {N} freaking slices')
 ###Trying to find out how many slices N it took to get full decimal accuracy became agonizing after I got up to shooting in the 40-100 million range. Closest was -0.22545025299765958 @ N = 49,000,000
