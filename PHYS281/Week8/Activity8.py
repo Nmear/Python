@@ -76,8 +76,47 @@ def funky(x):
 a = 1
 b = 5
 intfxdx = (cos(a**2)-cos(b**2))/2
-print(f'{intfxdx:.6f}')
+#print(f'{intfxdx:.6f}')
 ####4b
 res = sp.integrate.quad(funky, a, b)
-print(f'python did this one: {res}')
+#print(f'python did this one: {res}')
+
+##P5
+####5a
+N = int(input('Enter N for numerical computation plerz:'))
+####5b
+def Trap(f, ay, be, nn):
+    xs = np.linspace(ay,be, nn+1)
+    h = (be-ay)/nn
+    weights = np.ones(nn+1)
+    weights[0] = 0.5
+    weights[-1] = 0.5
+    return h*sum(weights*f(xs))
+funky_trap = Trap(funky, a, b, N)
+
+##P6
+def simps(f, ay, be, nn):
+    """Simpson's rule integration, finding numerical approximation with parabola slices of f(x)"""
+    if nn%2 !=0:
+        print('Why did you do that :(')
+        nn += 1
+    xs = np.linspace(ay,be, nn+1)
+    h = (be-ay)/nn
+    weights = np.full(nn+1,4.0)
+    weights[::2] = 2
+    weights[0] = 1
+    weights[-1] = 1
+    return (h/3)*sum(weights*f(xs))
+funky_simps = simps(funky, a, b, N)
+
+
+print(r'$\int_{a}^{b} $')
+#print(f'The exact result is: {intfxdx:.6f}, unrounded: {intfxdx}')
+#print(f'Computed by Scipy Quad: {res}')
+#print(f'Computed by Trapezoid rule: {funky_trap:.6f}, unrounded: {funky_trap}')
+#if intfxdx == funky_trap:
+#    print(f'It took {N} freaking slices')
+###Trying to find out how many slices N it took to get full decimal accuracy became agonizing after I got up to shooting in the 40-100 million range. Closest was -0.22545025299765958 @ N = 49,000,000
+###Getting to six decimal digits accuracy was at N = 9172
+
 
