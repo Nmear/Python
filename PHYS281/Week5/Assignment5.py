@@ -5,24 +5,24 @@ from matplotlib import cm
 from math import degrees
 
 
-###Problem2
-# x = linspace(1,10,100)
-# thesubplot, ax = plt.subplots(3,2)
+##Problem2
+x = linspace(1,10,100)
+thesubplot, ax = plt.subplots(3,2)
 
-# def subplotcreator(ax1, ax2, funct, title, ):
-#     ax[ax1,ax2].plot(x, funct)
-#     ax[ax1,ax2].set_title(title, fontsize = 20)
-#     if (ax1,ax2) == (1, 1):
-#         ax[ax1,ax2].set_ylim(-5,5)
+def subplotcreator(ax1, ax2, funct, title, ):
+    ax[ax1,ax2].plot(x, funct)
+    ax[ax1,ax2].set_title(title, fontsize = 20)
+    if (ax1,ax2) == (1, 1):
+        ax[ax1,ax2].set_ylim(-5,5)
 
-# subplotcreator(0,0,cos(x),'cosx')
-# subplotcreator(0,1,sin(x),'sinx')
-# subplotcreator(1,0,e**x,'e^x')
-# subplotcreator(1,1,tan(x),'tanx')
-# subplotcreator(2,0,log(x),'logx')
-# subplotcreator(2,1,sqrt(x),'sqrtx')
+subplotcreator(0,0,cos(x),'cosx')
+subplotcreator(0,1,sin(x),'sinx')
+subplotcreator(1,0,e**x,'e^x')
+subplotcreator(1,1,tan(x),'tanx')
+subplotcreator(2,0,log(x),'logx')
+subplotcreator(2,1,sqrt(x),'sqrtx')
 
-# plt.show()
+plt.show()
 
 # ###Problem3a
 # xs = linspace(-10,10,1000)

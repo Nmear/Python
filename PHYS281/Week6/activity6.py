@@ -19,17 +19,17 @@ yerrs = data2[c2].to_numpy()
 # plt.ylabel(c1)
 # plt.show()
 
-def polynomial(x, p0, p1, p2, p3, p4, p5):
-    """models funct up to 5th degree (and then?!)"""
-    return(p0 + p1*x + p2*x**2 + p3*x**3 + p4*x**4 + p5*x**5)
+# def polynomial(x, p0, p1, p2, p3, p4, p5):
+#     """models funct up to 5th degree (and then?!)"""
+#     return(p0 + p1*x + p2*x**2 + p3*x**3 + p4*x**4 + p5*x**5)
 
-linfit = Dfit(polynomial, xs, ys, yerrs, varies = [True, True])
-cubfit = Dfit(polynomial, xs, ys, yerrs, varies = [True, True, True])
-quadfit = Dfit(polynomial, xs, ys, yerrs, varies = [True, True, True, True])
+# linfit = Dfit(polynomial, xs, ys, yerrs, varies = [True, True])
+# cubfit = Dfit(polynomial, xs, ys, yerrs, varies = [True, True, True])
+# quadfit = Dfit(polynomial, xs, ys, yerrs, varies = [True, True, True, True])
 
-##this one is the one that best fits per the uncertainties not being larger than the paramaters and the chi sq not changing much from plot to plot
-linfit.plotfit(xlabel = c0, ylabel = c1)
-linfit.printfit()
+# ##this one is the one that best fits per the uncertainties not being larger than the paramaters and the chi sq not changing much from plot to plot
+# linfit.plotfit(xlabel = c0, ylabel = c1)
+# linfit.printfit()
 
 # cubfit.plotfit(xlabel = c0, ylabel = c1)
 # cubfit.printfit()
